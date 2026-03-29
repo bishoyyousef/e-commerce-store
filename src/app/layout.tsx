@@ -16,9 +16,31 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+function siteUrl(): URL {
+  if (process.env.NEXT_PUBLIC_SITE_URL) {
+    return new URL(process.env.NEXT_PUBLIC_SITE_URL);
+  }
+  if (process.env.VERCEL_URL) {
+    return new URL(`https://${process.env.VERCEL_URL}`);
+  }
+  return new URL("http://localhost:3000");
+}
+
 export const metadata: Metadata = {
-  title: "E-Commerce Store",
-  description: "E-Commerce Store is a an online store that has everything you want.",
+  metadataBase: siteUrl(),
+  title: {
+    default: "E-Commerce Store",
+    template: "%s | E-Commerce Store",
+  },
+  description:
+    "Browse products, manage cart and favorites, and sign in as a customer or admin. Built with Next.js, Redux, and Tailwind CSS.",
+  openGraph: {
+    title: "E-Commerce Store",
+    description:
+      "Modern e-commerce demo with product catalog, cart, favorites, and role-based features.",
+    type: "website",
+    locale: "en_US",
+  },
 };
 
 export default function RootLayout({

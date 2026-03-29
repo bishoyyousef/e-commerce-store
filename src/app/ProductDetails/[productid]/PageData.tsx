@@ -38,18 +38,20 @@ export default function PageData({ productid }: { productid: number }) {
     }
   }
 
+  // Sync from session storage when route product changes only; favs/incart are intentionally omitted (unstable array refs from getters).
   useEffect(() => {
     const nPid = Number(productid);
     dispatch(getProductById(nPid));
-    setIsFavorited(favs? favs.includes(nPid) : false);
-    setInCart(incart? incart.includes(nPid) : false);
+    setIsFavorited(favs ? favs.includes(nPid) : false);
+    setInCart(incart ? incart.includes(nPid) : false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- getters return new arrays each render; avoid infinite loops
   }, [dispatch, productid]);
 
-  useEffect(()=>{
-    if(product){
+  useEffect(() => {
+    if (product) {
       dispatch(getCategoryProducts({ cat: product.category, excludeId: product.id }));
     }
-  },[product])
+  }, [product, dispatch]);
 
   if (!product)
     return (
